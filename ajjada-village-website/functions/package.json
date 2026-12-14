@@ -1,0 +1,16 @@
+{
+  "name": "ajjada-village-functions",
+  "description": "Ajjada Village complaint statistics and legacy data cleanup.",
+  "private": true,
+  "engines": {
+    "node": "22"
+  },
+  "main": "index.js",
+  "scripts": {
+    "lint": "node --check index.js && node --check scripts/cleanup-legacy-phone-data.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.6.0",
+    "firebase-functions": "^7.4.0"
+  }
+}

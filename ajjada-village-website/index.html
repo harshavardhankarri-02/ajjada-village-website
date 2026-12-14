@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ajjada Village community portal for local news, events, development updates, private complaints and community help in Telugu and English.">
+  <title>Ajjada Village | మన అజ్జాడ</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Ajjada Village home">
+      <span class="brand-mark">అ</span>
+      <span><strong>AJJADA VILLAGE</strong><small>మన అజ్జాడ · Our Village, Our Pride</small></span>
+    </a>
+    <nav>
+      <a href="#news" data-en="News" data-te="వార్తలు">News</a>
+      <a href="#events" data-en="Events" data-te="కార్యక్రమాలు">Events</a>
+      <a href="#development" data-en="Development" data-te="అభివృద్ధి">Development</a>
+      <a href="#education" data-en="Education & Jobs" data-te="విద్య & ఉద్యోగాలు">Education & Jobs</a>
+      <a href="#gallery" data-en="Gallery" data-te="గ్యాలరీ">Gallery</a>
+      <a href="#leaders" data-en="Local leaders" data-te="స్థానిక నాయకులు">Local leaders</a>
+      <a href="#complaints" data-en="Complaints" data-te="ఫిర్యాదులు">Complaints</a>
+      <a href="#report-issue" data-en="Report an issue" data-te="సమస్యను నివేదించండి">Report an issue</a>
+      <a href="#community-help" data-en="Help" data-te="సహాయం">Help</a>
+      <a href="#submit" data-en="Share update" data-te="సమాచారం పంచుకోండి">Share update</a>
+    </nav>
+    <div class="header-actions">
+      <button id="languageToggle" class="btn btn-light" type="button">తెలుగు</button>
+      <button id="adminOpen" class="btn btn-dark" type="button" data-en="Admin" data-te="అడ్మిన్">Admin</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow" data-en="PARVATHIPURAM MANYAM DISTRICT" data-te="పార్వతీపురం మన్యం జిల్లా">PARVATHIPURAM MANYAM DISTRICT</p>
+        <h1 data-en="Welcome to Ajjada Village" data-te="అజ్జాడ గ్రామానికి స్వాగతం">Welcome to Ajjada Village</h1>
+        <p class="hero-copy" data-en="One place for village news, events, progress, private complaints and community support." data-te="గ్రామ వార్తలు, కార్యక్రమాలు, అభివృద్ధి, గోప్య ఫిర్యాదులు మరియు సామాజిక సహాయం ఒకే చోట.">One place for village news, events, progress, private complaints and community support.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#report-issue" data-en="Report a village issue" data-te="గ్రామ సమస్యను నివేదించండి">Report a village issue</a>
+          <a class="btn btn-light" href="#news" data-en="Explore village updates" data-te="గ్రామ సమాచారం చూడండి">Explore village updates</a>
+        </div>
+      </div>
+      <div class="hero-stamp"><span>మన</span><strong>అజ్జాడ</strong><small>మన ఊరు · మన గర్వం</small></div>
+    </section>
+
+    <section class="intro section-wrap">
+      <div><p class="eyebrow" data-en="OUR COMMUNITY" data-te="మన సమాజం">OUR COMMUNITY</p>
+      <h2 data-en="Connected village. Informed people." data-te="కలిసిన గ్రామం · సమాచారంతో ప్రజలు">Connected village. Informed people.</h2></div>
+      <p data-en="Find verified announcements, report village problems privately and share useful information with the Ajjada community. Public posts are reviewed before publication." data-te="ముఖ్యమైన ప్రకటనలు తెలుసుకోండి, గ్రామ సమస్యలను గోప్యంగా నివేదించండి, ఉపయోగకరమైన సమాచారాన్ని పంచుకోండి. బహిరంగ పోస్టులు ప్రచురణకు ముందు పరిశీలించబడతాయి.">Find verified announcements, report village problems privately and share useful information with the Ajjada community. Public posts are reviewed before publication.</p>
+    </section>
+
+    <section id="leaders" class="section-wrap tinted">
+      <div class="section-heading"><div>
+        <p class="eyebrow" data-en="SERVING AJJADA" data-te="అజ్జాడ సేవలో">SERVING AJJADA</p>
+        <h2 data-en="Local Leaders" data-te="స్థానిక నాయకులు">Local Leaders</h2>
+        <p class="section-description" data-en="Meet local representatives and find contact details they have approved for public sharing." data-te="స్థానిక ప్రతినిధులను తెలుసుకోండి; వారు బహిరంగంగా పంచుకోవడానికి అనుమతించిన సంప్రదింపు వివరాలను చూడండి.">Meet local representatives and find contact details they have approved for public sharing.</p>
+      </div><span class="live-dot" data-en="Admin-approved profiles" data-te="నిర్వాహకుడు ఆమోదించిన వివరాలు">Admin-approved profiles</span></div>
+      <div id="leaderDirectoryGrid" class="leader-grid"><p class="empty-state">Loading local leader profiles…</p></div>
+    </section>
+
+    <section id="heritage" class="section-wrap heritage-feature">
+      <div class="section-heading"><div>
+        <p class="eyebrow" data-en="AJJADA'S CULTURAL HERITAGE" data-te="అజ్జాడ సాంస్కృతిక వారసత్వం">AJJADA'S CULTURAL HERITAGE</p>
+        <h2 data-en="Adibhatla Narayana Dasu" data-te="ఆదిభట్ల నారాయణ దాసు">Adibhatla Narayana Dasu</h2>
+        <p class="section-description" data-en="Honoring the Harikatha Pitamaha and a treasured part of Ajjada's cultural history." data-te="హరికథ పితామహునికి మరియు అజ్జాడ సాంస్కృతిక చరిత్రలోని అమూల్యమైన భాగానికి నివాళి.">Honoring the Harikatha Pitamaha and a treasured part of Ajjada's cultural history.</p>
+      </div></div>
+      <figure class="heritage-image">
+        <a href="images/ajjada-cultural-heritage.png" target="_blank" rel="noopener noreferrer" aria-label="Open the Ajjada cultural heritage image at full size">
+          <img src="images/ajjada-cultural-heritage.png" alt="Ajjada cultural heritage banner honoring Adibhatla Narayana Dasu (1864–1945), the Harikatha Pitamaha." loading="lazy">
+        </a>
+        <figcaption data-en="Select the banner to view it at full size." data-te="పూర్తి పరిమాణంలో చూడటానికి బ్యానర్‌ను ఎంచుకోండి.">Select the banner to view it at full size.</figcaption>
+      </figure>
+    </section>
+
+    <section id="news" class="section-wrap">
+      <div class="section-heading"><div><p class="eyebrow" data-en="STAY INFORMED" data-te="తాజా సమాచారం">STAY INFORMED</p><h2 data-en="Village News" data-te="గ్రామ వార్తలు">Village News</h2><p class="section-description" data-en="Daily happenings, local news, important updates and incidents." data-te="రోజువారీ సంఘటనలు, స్థానిక వార్తలు మరియు ముఖ్యమైన సమాచారం.">Daily happenings, local news, important updates and incidents.</p></div><span class="live-dot" data-en="Approved posts only" data-te="ఆమోదించిన సమాచారం మాత్రమే">Approved posts only</span></div>
+      <div id="newsGrid" class="cards-grid"><p class="empty-state">Loading village updates…</p></div>
+    </section>
+
+    <section id="events" class="section-wrap tinted">
+      <div class="section-heading"><div><p class="eyebrow" data-en="SAVE THE DATE" data-te="తేదీ గుర్తుంచుకోండి">SAVE THE DATE</p><h2 data-en="Upcoming Events" data-te="రాబోయే కార్యక్రమాలు">Upcoming Events</h2><p class="section-description" data-en="Festivals, functions, meetings, sports and cultural programmes." data-te="పండుగలు, వేడుకలు, సమావేశాలు, క్రీడలు మరియు సాంస్కృతిక కార్యక్రమాలు.">Festivals, functions, meetings, sports and cultural programmes.</p></div></div>
+      <div id="eventsGrid" class="cards-grid"><p class="empty-state">Loading events…</p></div>
+    </section>
+
+    <section id="development" class="section-wrap">
+      <div class="section-heading"><div><p class="eyebrow" data-en="GROWING TOGETHER" data-te="కలిసి అభివృద్ధి చెందుదాం">GROWING TOGETHER</p><h2 data-en="Village Development" data-te="గ్రామ అభివృద్ధి">Village Development</h2><p class="section-description" data-en="Roads, water facilities, electricity, drainage and government projects." data-te="రోడ్లు, నీటి సదుపాయాలు, విద్యుత్, డ్రైనేజీ మరియు ప్రభుత్వ ప్రాజెక్టులు.">Roads, water facilities, electricity, drainage and government projects.</p></div></div>
+      <div id="developmentGrid" class="cards-grid"><p class="empty-state">Loading development updates…</p></div>
+    </section>
+
+    <section id="education" class="section-wrap tinted">
+      <div class="section-heading"><div><p class="eyebrow" data-en="LEARN & GROW" data-te="నేర్చుకోండి · ఎదగండి">LEARN & GROW</p><h2 data-en="Education & Jobs" data-te="విద్య & ఉద్యోగాలు">Education & Jobs</h2><p class="section-description" data-en="Job alerts, educational information, scholarships and opportunities." data-te="ఉద్యోగ సమాచారం, విద్యా వివరాలు, స్కాలర్‌షిప్‌లు మరియు అవకాశాలు.">Job alerts, educational information, scholarships and opportunities.</p></div></div>
+      <div id="educationGrid" class="cards-grid"><p class="empty-state">Loading education and job updates…</p></div>
+    </section>
+
+    <section id="gallery" class="section-wrap tinted">
+      <div class="section-heading"><div><p class="eyebrow" data-en="MEMORIES OF OUR VILLAGE" data-te="మన గ్రామ జ్ఞాపకాలు">MEMORIES OF OUR VILLAGE</p><h2 data-en="Village Gallery" data-te="గ్రామ గ్యాలరీ">Village Gallery</h2><p class="section-description" data-en="Photos, videos, memories and historical moments." data-te="ఫోటోలు, వీడియోలు, జ్ఞాపకాలు మరియు చారిత్రక క్షణాలు.">Photos, videos, memories and historical moments.</p></div><span class="live-dot" data-en="Admin-approved gallery" data-te="ఆమోదించిన గ్యాలరీ">Admin-approved gallery</span></div>
+      <div id="galleryGrid" class="gallery-grid"><p class="empty-state">Loading village memories…</p></div>
+    </section>
+
+    <section id="complaints" class="section-wrap">
+      <div class="section-heading"><div>
+        <p class="eyebrow" data-en="YOUR VOICE MATTERS" data-te="మీ గొంతు ముఖ్యం">YOUR VOICE MATTERS</p>
+        <h2 data-en="Village Problems & Complaints" data-te="గ్రామ సమస్యలు & ఫిర్యాదులు">Village Problems & Complaints</h2>
+        <p class="section-description" data-en="Report a local issue, securely track its progress, and view privacy-safe village statistics." data-te="స్థానిక సమస్యను తెలియజేయండి, సురక్షితంగా స్థితిని తెలుసుకోండి, గోప్యతను కాపాడే గణాంకాలను చూడండి.">Report a local issue, securely track its progress, and view privacy-safe village statistics.</p>
+      </div></div>
+      <div class="complaint-callout">
+        <div><strong data-en="Have a village problem? Report it here." data-te="గ్రామంలో సమస్య ఉందా? ఇక్కడ నివేదించండి.">Have a village problem? Report it here.</strong>
+          <p data-en="Sign in with your Gmail account first, then fill in the complaint form. Your report goes to Ajjada website administrators." data-te="ముందుగా మీ Gmail ఖాతాతో సైన్ ఇన్ చేసి, ఫిర్యాదు ఫారమ్ నింపండి. మీ నివేదిక అజ్జాడ వెబ్‌సైట్ నిర్వాహకులకు చేరుతుంది.">Sign in with your Gmail account first, then fill in the complaint form. Your report goes to Ajjada website administrators.</p></div>
+        <a class="btn btn-primary" href="#report-issue" data-en="Start a complaint" data-te="ఫిర్యాదు ప్రారంభించండి">Start a complaint</a>
+      </div>
+
+      <div class="notice notice-info">
+        <strong data-en="Important: this is a community website, not a government service." data-te="ముఖ్య గమనిక: ఇది గ్రామ వెబ్‌సైట్ మాత్రమే, ప్రభుత్వ సేవ కాదు.">Important: this is a community website, not a government service.</strong>
+        <span data-en="Complaints go to Ajjada website administrators. The site does not file complaints with government departments. An administrator may record a department follow-up after contacting them separately." data-te="ఫిర్యాదులు అజ్జాడ వెబ్‌సైట్ నిర్వాహకులకు చేరతాయి. ఈ సైట్ ప్రభుత్వ శాఖలకు ఫిర్యాదులను పంపదు. నిర్వాహకుడు విడిగా సంప్రదించిన తర్వాత శాఖకు తెలిపిన విషయాన్ని నమోదు చేయవచ్చు.">Complaints go to Ajjada website administrators. The site does not file complaints with government departments. An administrator may record a department follow-up after contacting them separately.</span>
+      </div>
+
+      <div id="report-issue" class="resident-auth-card">
+        <div>
+          <h3 data-en="Step 1: Sign in with Gmail" data-te="దశ 1: Gmailతో సైన్ ఇన్ చేయండి">Step 1: Sign in with Gmail</h3>
+          <p class="muted" data-en="Use Google sign-in with a verified @gmail.com account. Your email stays private and is used to protect complaint status and allow admin follow-up." data-te="ధృవీకరించిన @gmail.com ఖాతాతో Google సైన్-ఇన్ చేయండి. మీ ఈమెయిల్ గోప్యంగా ఉంటుంది; ఫిర్యాదు స్థితిని రక్షించడానికి మరియు నిర్వాహకుల తదుపరి సంప్రదింపుకు ఉపయోగిస్తారు.">Use Google sign-in with a verified @gmail.com account. Your email stays private and is used to protect complaint status and allow admin follow-up.</p>
+        </div>
+        <div class="resident-auth-controls">
+          <p id="localDemoNotice" class="notice notice-info hidden" data-en="LOCAL DEMO ONLY: Google sign-in is skipped. Demo complaints and requests are not sent to Firebase or administrators and are cleared when you reload. Use sample data only." data-te="లోకల్ డెమో మాత్రమే: Google సైన్-ఇన్ దాటవేయబడుతుంది. డెమో ఫిర్యాదులు, అభ్యర్థనలు Firebaseకు లేదా నిర్వాహకులకు పంపబడవు; రీలోడ్ చేసినప్పుడు తొలగిపోతాయి. నమూనా వివరాలనే ఉపయోగించండి.">LOCAL DEMO ONLY: Google sign-in is skipped. Demo complaints and requests are not sent to Firebase or administrators and are cleared when you reload. Use sample data only.</p>
+          <button id="residentSignIn" class="btn btn-primary" type="button" data-en="Continue with Google" data-te="Googleతో కొనసాగండి">Continue with Google</button>
+          <p id="residentAuthStatus" class="form-status" role="status"></p>
+          <p id="verifiedEmailNote" class="verified-note hidden" role="status"></p>
+          <button id="residentSignOut" class="btn btn-light hidden" type="button" data-en="Sign out resident" data-te="నివాసి ఖాతా నుండి బయటకు వెళ్లండి">Sign out resident</button>
+        </div>
+      </div>
+
+      <div id="complaint-form" class="complaint-form-wrap">
+        <div class="section-heading compact-heading"><div>
+          <p class="eyebrow" data-en="STEP 2: DESCRIBE THE PROBLEM" data-te="దశ 2: సమస్యను వివరించండి">STEP 2: DESCRIBE THE PROBLEM</p>
+          <h3 data-en="Fill in the complaint form" data-te="ఫిర్యాదు ఫారమ్ నింపండి">Fill in the complaint form</h3>
+        </div></div>
+        <p id="verifiedEmailForComplaint" class="verified-note hidden"></p>
+        <form id="complaintForm" class="form-card wide-form">
+          <label class="check-field"><input id="anonymousComplaint" name="anonymous" type="checkbox"><span data-en="Report anonymously (your verified Gmail remains private to admins)" data-te="అజ్ఞాతంగా నివేదించండి (ధృవీకరించిన Gmail నిర్వాహకులకు మాత్రమే కనిపిస్తుంది)">Report anonymously (your verified Gmail remains private to admins)</span></label>
+          <label><span data-en="Full name" data-te="పూర్తి పేరు">Full name</span><input name="reporterName" maxlength="80" autocomplete="name" placeholder="Your name / మీ పేరు"></label>
+          <label><span data-en="Problem category" data-te="సమస్య వర్గం">Problem category</span>
+            <select name="category" required>
+              <option value="" disabled selected data-en="Choose a category" data-te="వర్గాన్ని ఎంచుకోండి">Choose a category</option>
+              <option value="road_transport" data-en="Road and transportation" data-te="రోడ్లు మరియు రవాణా">Road and transportation</option>
+              <option value="drinking_water" data-en="Drinking water" data-te="తాగునీరు">Drinking water</option>
+              <option value="drainage_sanitation" data-en="Drainage and sanitation" data-te="డ్రైనేజీ మరియు పారిశుధ్యం">Drainage and sanitation</option>
+              <option value="electricity_lighting" data-en="Electricity and streetlights" data-te="విద్యుత్ మరియు వీధి దీపాలు">Electricity and streetlights</option>
+              <option value="schemes_pensions" data-en="Government schemes and pensions" data-te="ప్రభుత్వ పథకాలు మరియు పెన్షన్లు">Government schemes and pensions</option>
+              <option value="ration_shop" data-en="Ration shop problems" data-te="రేషన్ దుకాణ సమస్యలు">Ration shop problems</option>
+              <option value="school_education" data-en="School and education" data-te="పాఠశాల మరియు విద్య">School and education</option>
+              <option value="health_medical" data-en="Health and medical facilities" data-te="ఆరోగ్యం మరియు వైద్య సదుపాయాలు">Health and medical facilities</option>
+              <option value="agriculture_farmers" data-en="Agriculture and farmers" data-te="వ్యవసాయం మరియు రైతులు">Agriculture and farmers</option>
+              <option value="public_safety" data-en="Public safety" data-te="ప్రజా భద్రత">Public safety</option>
+              <option value="other" data-en="Other village problems" data-te="ఇతర గ్రామ సమస్యలు">Other village problems</option>
+            </select>
+          </label>
+          <label><span data-en="Problem title" data-te="సమస్య శీర్షిక">Problem title</span><input name="title" maxlength="120" required></label>
+          <label><span data-en="Detailed description" data-te="సమస్య వివరాలు">Detailed description</span><textarea name="description" rows="5" maxlength="4000" required></textarea></label>
+          <label><span data-en="Village location or landmark (not a home address)" data-te="గ్రామ ప్రాంతం లేదా గుర్తు (ఇంటి చిరునామా వద్దు)">Village location or landmark (not a home address)</span><input name="location" maxlength="200" required></label>
+          <label><span data-en="Photo or video evidence (optional)" data-te="ఫోటో లేదా వీడియో ఆధారం (ఐచ్ఛికం)">Photo or video evidence (optional)</span><input name="evidence" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime"><small class="file-help">Images up to 10 MB; videos up to 50 MB. Evidence is private and visible to administrators only.</small></label>
+          <p class="privacy-note" data-en="Your verified Gmail, name, location and evidence are private and visible only to authorized admins. Date of reporting is recorded automatically. Submissions are reviewed before any public update." data-te="మీ ధృవీకరించిన Gmail, పేరు, ప్రాంతం మరియు ఆధారాలు గోప్యంగా ఉంటాయి; అనుమతించిన నిర్వాహకులకు మాత్రమే కనిపిస్తాయి. నివేదిక తేదీ స్వయంచాలకంగా నమోదు అవుతుంది. బహిరంగ సమాచారం ముందు పరిశీలించబడుతుంది.">Your verified Gmail, name, location and evidence are private and visible only to authorized admins. Date of reporting is recorded automatically. Submissions are reviewed before any public update.</p>
+          <button class="btn btn-primary" type="submit" data-en="Send complaint to village admins" data-te="గ్రామ నిర్వాహకులకు ఫిర్యాదు పంపండి">Send complaint to village admins</button>
+          <p id="complaintSubmitStatus" class="form-status" role="status"></p>
+        </form>
+      </div>
+
+      <div class="complaint-tracker">
+        <div><h3 data-en="Track a complaint" data-te="ఫిర్యాదు స్థితి తెలుసుకోండి">Track a complaint</h3>
+          <p class="muted" data-en="Use the complaint ID while signed in with the same Gmail account used when reporting." data-te="ఫిర్యాదు IDతో పాటు నివేదించినప్పుడు వాడిన అదే Gmail ఖాతాతో సైన్ ఇన్ అయి ఉండండి.">Use the complaint ID while signed in with the same Gmail account used when reporting.</p></div>
+        <form id="complaintTrackForm" class="track-form">
+          <label><span data-en="Complaint ID" data-te="ఫిర్యాదు ID">Complaint ID</span><input name="trackingCode" maxlength="40" required placeholder="AJJ-..."></label>
+          <button class="btn btn-dark" type="submit" data-en="Check status" data-te="స్థితి చూడండి">Check status</button>
+        </form>
+        <div id="complaintTrackResult" class="track-result" aria-live="polite"></div>
+      </div>
+
+      <div class="section-heading compact-heading"><div>
+        <p class="eyebrow" data-en="PUBLIC TRANSPARENCY" data-te="ప్రజా పారదర్శకత">PUBLIC TRANSPARENCY</p>
+        <h3 data-en="Village complaint overview" data-te="గ్రామ ఫిర్యాదుల వివరాలు">Village complaint overview</h3>
+      </div><span class="muted" data-en="Only aggregate counts and approved updates are public." data-te="మొత్తం గణాంకాలు మరియు ఆమోదించిన సమాచారం మాత్రమే బహిరంగం.">Only aggregate counts and approved updates are public.</span></div>
+      <div class="stats-grid" aria-live="polite">
+        <article class="stat-card"><span data-en="Total received" data-te="మొత్తం అందినవి">Total received</span><strong id="complaintStatTotal">—</strong></article>
+        <article class="stat-card"><span data-en="Verified" data-te="ధృవీకరించినవి">Verified</span><strong id="complaintStatVerified">—</strong></article>
+        <article class="stat-card"><span data-en="Resolved" data-te="పరిష్కరించినవి">Resolved</span><strong id="complaintStatResolved">—</strong></article>
+        <article class="stat-card"><span data-en="Pending" data-te="పెండింగ్‌లో">Pending</span><strong id="complaintStatPending">—</strong></article>
+      </div>
+      <div class="category-stats-wrap">
+        <h4 data-en="Problems by category" data-te="వర్గాల వారీగా సమస్యలు">Problems by category</h4>
+        <div id="complaintCategoryStats" class="category-stats"><p class="empty-state">Loading public statistics…</p></div>
+      </div>
+      <div class="public-updates-wrap">
+        <h4 data-en="Recent public progress updates" data-te="ఇటీవలి బహిరంగ పురోగతి సమాచారం">Recent public progress updates</h4>
+        <div id="publicComplaintUpdates" class="public-update-grid"><p class="empty-state">Loading public updates…</p></div>
+      </div>
+
+    </section>
+
+    <section id="community-help" class="section-wrap tinted">
+      <div class="section-heading"><div>
+        <p class="eyebrow" data-en="AJJADA COMMUNITY" data-te="అజ్జాడ సమాజం">AJJADA COMMUNITY</p>
+        <h2 data-en="Village Help & Suggestions" data-te="గ్రామ సహాయం & సూచనలు">Village Help & Suggestions</h2>
+        <p class="section-description" data-en="Private requests go only to authorized village website administrators; no personal details are published." data-te="వ్యక్తిగత వివరాలు ప్రచురించబడవు; గోప్యమైన అభ్యర్థనలు అనుమతించిన నిర్వాహకులకు మాత్రమే చేరతాయి.">Private requests go only to authorized village website administrators; no personal details are published.</p>
+      </div></div>
+      <div class="notice notice-emergency">
+        <strong data-en="Not an emergency service." data-te="ఇది అత్యవసర సేవ కాదు.">Not an emergency service.</strong>
+        <span data-en="This website is not monitored for emergencies. For an immediate emergency in India, call" data-te="ఈ వెబ్‌సైట్ అత్యవసర పరిస్థితుల కోసం పర్యవేక్షించబడదు. భారతదేశంలో తక్షణ అత్యవసర పరిస్థితికి కాల్ చేయండి">This website is not monitored for emergencies. For an immediate emergency in India, call</span>
+        <a href="tel:112"><strong>112</strong></a>
+        <span data-en="or visit the official" data-te="లేదా అధికారిక">or visit the official</span>
+        <a href="https://112.gov.in/" target="_blank" rel="noopener noreferrer" data-en="India Emergency Response Support System" data-te="భారత అత్యవసర స్పందన సహాయ వ్యవస్థ">India Emergency Response Support System</a>.
+      </div>
+      <div class="help-options">
+        <article class="help-option"><span class="help-icon">01</span><h3 data-en="Request help from villagers" data-te="గ్రామస్థుల సహాయం కోరండి">Request help from villagers</h3><p data-en="Ask for practical support from the Ajjada community." data-te="అజ్జాడ సమాజం నుండి అవసరమైన సహాయం కోరండి.">Ask for practical support from the Ajjada community.</p><button class="btn btn-light" type="button" data-request-kind="villager_help" data-en="Request help" data-te="సహాయం కోరండి">Request help</button></article>
+        <article class="help-option"><span class="help-icon">02</span><h3 data-en="Urgent infrastructure problem" data-te="అత్యవసర మౌలిక సదుపాయ సమస్య">Urgent infrastructure problem</h3><p data-en="Flag urgent, non-life-threatening village infrastructure issues for admin review." data-te="ప్రాణాపాయం కాని అత్యవసర గ్రామ మౌలిక సమస్యలను నిర్వాహకుల దృష్టికి తీసుకురండి.">Flag urgent, non-life-threatening village infrastructure issues for admin review.</p><button class="btn btn-light" type="button" data-request-kind="urgent_infrastructure" data-en="Report infrastructure issue" data-te="మౌలిక సమస్య నివేదించండి">Report infrastructure issue</button></article>
+        <article class="help-option"><span class="help-icon">03</span><h3 data-en="Suggest a development project" data-te="అభివృద్ధి ప్రాజెక్ట్ సూచించండి">Suggest a development project</h3><p data-en="Share a practical idea that could benefit the village." data-te="గ్రామానికి ఉపయోగపడే ఆచరణాత్మక ఆలోచనను పంచుకోండి.">Share a practical idea that could benefit the village.</p><button class="btn btn-light" type="button" data-request-kind="development_suggestion" data-en="Send a suggestion" data-te="సూచన పంపండి">Send a suggestion</button></article>
+        <article class="help-option"><span class="help-icon">04</span><h3 data-en="Volunteer for village activities" data-te="గ్రామ కార్యక్రమాల్లో స్వచ్ఛందంగా పాల్గొనండి">Volunteer for village activities</h3><p data-en="Offer your time or skills for community activities." data-te="సామాజిక కార్యక్రమాలకు మీ సమయం లేదా నైపుణ్యాన్ని అందించండి.">Offer your time or skills for community activities.</p><button class="btn btn-light" type="button" data-request-kind="volunteer" data-en="Volunteer" data-te="స్వచ్ఛందంగా చేరండి">Volunteer</button></article>
+        <article class="help-option"><span class="help-icon">05</span><h3 data-en="Blood donation or community assistance" data-te="రక్తదానం లేదా సామాజిక సహాయం">Blood donation or community assistance</h3><p data-en="Offer help privately. Donor and health details are never listed publicly." data-te="గోప్యంగా సహాయం అందించండి. దాతలు మరియు ఆరోగ్య వివరాలు బహిరంగంగా ప్రదర్శించబడవు.">Offer help privately. Donor and health details are never listed publicly.</p><button class="btn btn-light" type="button" data-request-kind="blood_donation" data-en="Offer assistance privately" data-te="గోప్యంగా సహాయం అందించండి">Offer assistance privately</button></article>
+      </div>
+      <div id="community-request-form-wrap" class="community-request-wrap">
+        <h3 data-en="Send a private help request or suggestion" data-te="గోప్య సహాయ అభ్యర్థన లేదా సూచన పంపండి">Send a private help request or suggestion</h3>
+        <p class="muted" data-en="Sign in with Gmail above first. Requests are private, reviewed by admins, and are not posted publicly." data-te="ముందుగా పైన Gmailతో సైన్ ఇన్ చేయండి. అభ్యర్థనలు గోప్యంగా ఉంటాయి, నిర్వాహకులు పరిశీలిస్తారు, బహిరంగంగా ప్రచురించబడవు.">Sign in with Gmail above first. Requests are private, reviewed by admins, and are not posted publicly.</p>
+        <form id="communityRequestForm" class="form-card wide-form">
+          <label><span data-en="Request type" data-te="అభ్యర్థన రకం">Request type</span>
+            <select name="kind" required>
+              <option value="villager_help" data-en="Request help from villagers" data-te="గ్రామస్థుల సహాయం">Request help from villagers</option>
+              <option value="urgent_infrastructure" data-en="Urgent infrastructure problem (not an emergency service)" data-te="అత్యవసర మౌలిక సమస్య (అత్యవసర సేవ కాదు)">Urgent infrastructure problem (not an emergency service)</option>
+              <option value="development_suggestion" data-en="Development project suggestion" data-te="అభివృద్ధి ప్రాజెక్ట్ సూచన">Development project suggestion</option>
+              <option value="volunteer" data-en="Volunteer for activities" data-te="కార్యక్రమాల్లో స్వచ్ఛంద సేవ">Volunteer for activities</option>
+              <option value="blood_donation" data-en="Offer blood donation" data-te="రక్తదానం అందించండి">Offer blood donation</option>
+              <option value="community_assistance" data-en="Offer/request other community assistance" data-te="ఇతర సామాజిక సహాయం అందించండి/కోరండి">Offer/request other community assistance</option>
+            </select>
+          </label>
+          <label class="check-field"><input id="anonymousRequest" name="anonymous" type="checkbox"><span data-en="Send anonymously (admins can still contact you through your verified Gmail)" data-te="అజ్ఞాతంగా పంపండి (ధృవీకరించిన Gmail ద్వారా నిర్వాహకులు సంప్రదించగలరు)">Send anonymously (admins can still contact you through your verified Gmail)</span></label>
+          <label><span data-en="Full name (optional when anonymous)" data-te="పూర్తి పేరు (అజ్ఞాతంగా ఉంటే ఐచ్ఛికం)">Full name (optional when anonymous)</span><input name="reporterName" maxlength="80" autocomplete="name"></label>
+          <label><span data-en="Title" data-te="శీర్షిక">Title</span><input name="title" maxlength="120" required></label>
+          <label><span data-en="Details" data-te="వివరాలు">Details</span><textarea name="description" rows="4" maxlength="3000" required></textarea></label>
+          <label><span data-en="Location (optional; do not enter a home address)" data-te="ప్రాంతం (ఐచ్ఛికం; ఇంటి చిరునామా ఇవ్వవద్దు)">Location (optional; do not enter a home address)</span><input name="location" maxlength="200"></label>
+          <p class="privacy-note" data-en="Your verified Gmail and request are private to authorized admins and will not be published." data-te="మీ ధృవీకరించిన Gmail మరియు అభ్యర్థన అనుమతించిన నిర్వాహకులకు మాత్రమే కనిపిస్తాయి; ప్రచురించబడవు.">Your verified Gmail and request are private to authorized admins and will not be published.</p>
+          <button class="btn btn-primary" type="submit" data-en="Send private request" data-te="గోప్య అభ్యర్థన పంపండి">Send private request</button>
+          <p id="communityRequestStatus" class="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="submit" class="section-wrap submit-section">
+      <div class="submit-copy"><p class="eyebrow" data-en="YOUR VOICE MATTERS" data-te="మీ సమాచారం ముఖ్యం">YOUR VOICE MATTERS</p>
+        <h2 data-en="Share something about Ajjada" data-te="అజ్జాడ గురించి సమాచారం పంపండి">Share something about Ajjada</h2>
+        <p data-en="Have a village announcement, event, development update, job alert or scholarship opportunity? Send it to the admin for review." data-te="గ్రామ ప్రకటన, కార్యక్రమం, అభివృద్ధి సమాచారం, ఉద్యోగ సమాచారం లేదా స్కాలర్‌షిప్ అవకాశం ఉందా? పరిశీలన కోసం నిర్వాహకుడికి పంపండి.">Have a village announcement, event, development update, job alert or scholarship opportunity? Send it to the admin for review.</p>
+        <p class="privacy-note" data-en="Your submission will remain private until approved by the administrator." data-te="నిర్వాహకుడు ఆమోదించే వరకు మీ సమాచారం ప్రజలకు కనిపించదు.">Your submission will remain private until approved by the administrator.</p>
+      </div>
+      <form id="submissionForm" class="form-card">
+        <label><span data-en="Your name" data-te="మీ పేరు">Your name</span><input name="senderName" maxlength="80" required placeholder="Name / పేరు"></label>
+        <label><span data-en="Email contact (optional)" data-te="ఈమెయిల్ సంప్రదింపు (ఐచ్ఛికం)">Email contact (optional)</span><input name="contact" type="email" autocomplete="email" maxlength="100" placeholder="name@example.com"></label>
+        <label><span data-en="Type of update" data-te="సమాచార రకం">Type of update</span>
+          <select name="category" required>
+            <option value="news">Village news / గ్రామ వార్తలు</option>
+            <option value="event">Event / కార్యక్రమం</option>
+            <option value="development">Development / అభివృద్ధి</option>
+            <option value="education">Education & jobs / విద్య & ఉద్యోగాలు</option>
+            <option value="history">History or memory / చరిత్ర లేదా జ్ఞాపకం</option>
+            <option value="announcement">Announcement / ప్రకటన</option>
+          </select>
+        </label>
+        <label><span data-en="Title" data-te="శీర్షిక">Title</span><input name="title" maxlength="120" required placeholder="Short title / చిన్న శీర్షిక"></label>
+        <label><span data-en="Details (Telugu or English)" data-te="వివరాలు (తెలుగు లేదా ఇంగ్లీష్)">Details (Telugu or English)</span><textarea name="body" rows="5" maxlength="3000" required placeholder="Write the details here…"></textarea></label>
+        <label><span data-en="Event date (if applicable)" data-te="కార్యక్రమ తేదీ (ఉంటే)">Event date (if applicable)</span><input name="eventDate" type="date"></label>
+        <label><span data-en="Photo or video (optional)" data-te="ఫోటో లేదా వీడియో (ఐచ్ఛికం)">Photo or video (optional)</span><input name="mediaFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime"><small class="file-help">One file per submission. Images up to 10 MB; videos up to 50 MB. Your file is private until approved.</small></label>
+        <button class="btn btn-primary full" type="submit" data-en="Send for admin approval" data-te="ఆమోదం కోసం పంపండి">Send for admin approval</button>
+        <p id="submitStatus" class="form-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div><strong>AJJADA VILLAGE</strong><p data-en="A community information portal for Ajjada, Parvathipuram Manyam district." data-te="పార్వతీపురం మన్యం జిల్లా అజ్జాడ గ్రామ సమాచార వేదిక.">A community information portal for Ajjada, Parvathipuram Manyam district.</p><p class="developer-credit"><span data-en="Application developed by" data-te="అప్లికేషన్ అభివృద్ధి చేసినవారు">Application developed by</span> <strong>HARSHA VARDHAN KARRI</strong></p></div>
+    <p>మన అజ్జాడ · Our Village, Our Pride</p>
+  </footer>
+
+  <div id="adminModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modal-panel admin-modal-panel">
+      <button id="adminClose" class="modal-close" aria-label="Close">×</button>
+      <div id="loginPanel">
+        <p class="eyebrow">ADMIN AREA</p><h2 id="adminTitle">Administrator login</h2>
+        <p class="muted">Use the Firebase Email/Password credentials for your admin account; resident Google sign-in is separate. Only enabled accounts with the admin role can manage village data.</p>
+        <form id="loginForm" class="admin-form">
+          <label>Email<input name="email" type="email" required autocomplete="username"></label>
+          <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+          <button class="btn btn-primary full" type="submit">Sign in</button>
+          <button id="resetAdminPassword" class="btn btn-light full" type="button">Send password reset email</button>
+          <p id="loginStatus" class="form-status" role="status"></p>
+        </form>
+      </div>
+      <div id="dashboardPanel" class="hidden">
+        <div class="dashboard-top"><div><p class="eyebrow">ADMIN AREA</p><h2>Submission dashboard</h2></div><button id="logoutBtn" class="btn btn-light">Sign out</button></div>
+        <p class="muted">Review public submissions. Approving a post makes it visible on the website and moves its photo/video into the public gallery.</p>
+        <div id="pendingList"></div>
+        <hr>
+        <h3>Complaint management</h3>
+        <p class="muted">Complaint records and contact details are private. Only select “Forwarded to concerned department” after an administrator has actually contacted a department.</p>
+        <div class="admin-filters">
+          <label>Category<select id="complaintFilterCategory"><option value="">All categories</option></select></label>
+          <label>Status<select id="complaintFilterStatus">
+            <option value="">All statuses</option><option value="unresolved">Unresolved</option><option value="resolved">Resolved</option>
+            <option value="submitted">Submitted</option><option value="under_review">Under review</option><option value="verified">Verified</option>
+            <option value="forwarded_to_department">Forwarded to department</option><option value="action_in_progress">Action in progress</option><option value="rejected">Rejected</option>
+          </select></label>
+          <label>Reported from<input id="complaintFilterFrom" type="date"></label>
+          <label>Reported to<input id="complaintFilterTo" type="date"></label>
+        </div>
+        <p id="complaintAdminStatus" class="form-status" role="status"></p>
+        <div id="complaintsAdminList"><p class="empty-state">Loading complaints…</p></div>
+        <hr>
+        <h3>Private help requests and suggestions</h3>
+        <div class="admin-filters">
+          <label>Request type<select id="requestFilterKind"><option value="">All request types</option></select></label>
+          <label>Status<select id="requestFilterStatus"><option value="">All statuses</option><option value="submitted">Submitted</option><option value="contacted">Contacted</option><option value="in_progress">In progress</option><option value="completed">Completed</option><option value="closed">Closed</option></select></label>
+        </div>
+        <div id="communityRequestsAdminList"><p class="empty-state">Loading private requests…</p></div>
+        <hr>
+        <h3>Local leader directory</h3>
+        <p class="muted">Only add leaders, photos, and contact details that they have agreed to share publicly. Profiles stay hidden until you publish them.</p>
+        <form id="leaderForm" class="admin-form leader-form">
+          <input name="leaderId" type="hidden">
+          <label>Name (English)<input name="name" maxlength="100" required></label>
+          <label>Name (Telugu)<input name="nameTe" maxlength="100"></label>
+          <label>Role or position (English)<input name="role" maxlength="100" required></label>
+          <label>Role or position (Telugu)<input name="roleTe" maxlength="100"></label>
+          <label>Short introduction (English)<textarea name="bio" rows="3" maxlength="1000"></textarea></label>
+          <label>Short introduction (Telugu)<textarea name="bioTe" rows="3" maxlength="1000"></textarea></label>
+          <label>Public contact details (optional)<input name="publicContact" maxlength="120" placeholder="Phone or email, with permission"></label>
+          <label class="check-field"><input name="showContact" type="checkbox"><span>Show these contact details publicly (only with the leader’s permission)</span></label>
+          <label>Profile photo (JPG, PNG, WEBP or GIF; up to 10 MB)<input name="photoFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><small class="file-help">Photos remain hidden unless the profile is published. Add a replacement photo only with the leader’s permission.</small></label>
+          <label>Visibility<select name="status"><option value="draft">Hidden (draft)</option><option value="published">Published</option></select></label>
+          <div class="leader-form-actions"><button class="btn btn-primary" type="submit">Save leader profile</button><button id="leaderFormReset" class="btn btn-light" type="button">Clear form</button></div>
+          <p id="leaderAdminStatus" class="form-status" role="status"></p>
+        </form>
+        <div id="leaderAdminList"><p class="empty-state">Loading leader profiles…</p></div>
+        <hr>
+        <h3>Create a village update</h3>
+        <form id="adminPostForm" class="admin-form">
+          <label>Category<select name="category"><option value="news">News</option><option value="event">Event</option><option value="development">Development</option><option value="education">Education & jobs</option><option value="history">History</option><option value="announcement">Announcement</option></select></label>
+          <label>Title<input name="title" maxlength="120" required></label>
+          <label>Details<textarea name="body" rows="4" maxlength="3000" required></textarea></label>
+          <label>Event date (optional)<input name="eventDate" type="date"></label>
+          <label>Photo or video (optional)<input name="mediaFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime"><small class="file-help">Images up to 10 MB; videos up to 50 MB. An uploaded file is published to the village gallery with this update.</small></label>
+          <button class="btn btn-primary" type="submit">Publish update</button>
+          <p id="adminPostStatus" class="form-status" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

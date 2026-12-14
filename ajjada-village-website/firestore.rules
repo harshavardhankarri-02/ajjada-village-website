@@ -1,0 +1,283 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.enabled == true
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == "admin";
+    }
+
+    function verifiedGmail() {
+      return signedIn()
+        && request.auth.token.keys().hasAll(["email", "email_verified", "firebase"])
+        && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider == "google.com"
+        && request.auth.token.email.matches("^[^@]+@gmail\\.com$");
+    }
+
+    function isGmailOwner(data) {
+      return verifiedGmail()
+        && data.keys().hasAny(["ownerEmail"])
+        && data.ownerEmail == request.auth.token.email;
+    }
+
+    function hasFreshSubmissionLimit() {
+      return getAfter(/databases/$(database)/documents/userSubmissionLimits/$(request.auth.uid)).data.lastSubmittedAt == request.time;
+    }
+
+    function validCategory(category) {
+      return category in [
+        "road_transport", "drinking_water", "drainage_sanitation",
+        "electricity_lighting", "schemes_pensions", "ration_shop",
+        "school_education", "health_medical", "agriculture_farmers",
+        "public_safety", "other"
+      ];
+    }
+
+    function validComplaintStatus(status) {
+      return status in [
+        "submitted", "under_review", "verified", "forwarded_to_department",
+        "action_in_progress", "resolved", "rejected"
+      ];
+    }
+
+    function validPublicComplaintUpdate(data) {
+      return data.keys().hasOnly([
+          "category", "status", "message", "photoPath", "createdAt"
+        ])
+        && validCategory(data.category)
+        && validComplaintStatus(data.status)
+        && data.message is string
+        && data.message.size() > 0
+        && data.message.size() <= 2000
+        && data.photoPath is string
+        && data.photoPath.size() <= 500
+        && data.createdAt is timestamp;
+    }
+
+    function validLeaderProfile(data) {
+      return data.keys().hasAll([
+          "name", "nameTe", "role", "roleTe", "bio", "bioTe",
+          "publicContact", "showContact", "photoPath", "photoMime",
+          "status", "createdAt", "updatedAt"
+        ])
+        && data.keys().hasOnly([
+          "name", "nameTe", "role", "roleTe", "bio", "bioTe",
+          "publicContact", "showContact", "photoPath", "photoMime",
+          "status", "createdAt", "updatedAt"
+        ])
+        && data.name is string
+        && data.name.size() > 0
+        && data.name.size() <= 100
+        && data.nameTe is string
+        && data.nameTe.size() <= 100
+        && data.role is string
+        && data.role.size() > 0
+        && data.role.size() <= 100
+        && data.roleTe is string
+        && data.roleTe.size() <= 100
+        && data.bio is string
+        && data.bio.size() <= 1000
+        && data.bioTe is string
+        && data.bioTe.size() <= 1000
+        && data.publicContact is string
+        && data.publicContact.size() <= 120
+        && data.showContact is bool
+        && (data.showContact || data.publicContact == "")
+        && data.photoPath is string
+        && data.photoPath.size() <= 500
+        && data.photoMime in ["", "image/jpeg", "image/png", "image/webp", "image/gif"]
+        && ((data.photoPath == "" && data.photoMime == "")
+          || (data.photoPath.matches("^leader-photos/[^/]+/[^/]+$")
+            && data.photoMime in ["image/jpeg", "image/png", "image/webp", "image/gif"]))
+        && data.status in ["draft", "published"]
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /leaders/{leaderId} {
+      allow read: if isAdmin() || resource.data.status == "published";
+      allow create: if isAdmin() && validLeaderProfile(request.resource.data);
+      allow update: if isAdmin()
+        && validLeaderProfile(request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if false;
+    }
+
+    match /posts/{postId} {
+      allow read: if resource.data.status == "published";
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /gallery/{mediaId} {
+      allow read: if resource.data.status == "published";
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /submissions/{submissionId} {
+      allow create: if request.resource.data.status == "pending"
+        && request.resource.data.keys().hasOnly([
+          "senderName", "contact", "category", "title", "body", "eventDate",
+          "mediaPath", "mediaType", "mediaMime", "status", "createdAt"
+        ])
+        && request.resource.data.senderName is string
+        && request.resource.data.senderName.size() > 0
+        && request.resource.data.senderName.size() <= 80
+        && request.resource.data.contact is string
+        && (request.resource.data.contact == ""
+          || request.resource.data.contact.matches("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"))
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 120
+        && request.resource.data.body is string
+        && request.resource.data.body.size() > 0
+        && request.resource.data.body.size() <= 3000
+        && request.resource.data.category in ["news", "event", "development", "education", "history", "announcement"]
+        && request.resource.data.mediaPath is string
+        && request.resource.data.mediaType in ["", "image", "video"]
+        && request.resource.data.mediaMime is string;
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /complaints/{complaintId} {
+      allow create: if verifiedGmail()
+        && isGmailOwner(request.resource.data)
+        && hasFreshSubmissionLimit()
+        && request.resource.data.keys().hasOnly([
+          "reporterName", "anonymous", "ownerEmail", "category", "title",
+          "description", "location", "evidencePath", "evidenceType",
+          "evidenceMime", "status", "reportedAt", "createdAt", "updatedAt"
+        ])
+        && request.resource.data.reporterName is string
+        && request.resource.data.reporterName.size() <= 80
+        && request.resource.data.anonymous is bool
+        && ((request.resource.data.anonymous == true && request.resource.data.reporterName.size() == 0)
+          || (request.resource.data.anonymous == false && request.resource.data.reporterName.size() > 0))
+        && request.resource.data.ownerEmail is string
+        && request.resource.data.ownerEmail.size() <= 254
+        && validCategory(request.resource.data.category)
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 120
+        && request.resource.data.description is string
+        && request.resource.data.description.size() > 0
+        && request.resource.data.description.size() <= 4000
+        && request.resource.data.location is string
+        && request.resource.data.location.size() > 0
+        && request.resource.data.location.size() <= 200
+        && request.resource.data.evidencePath is string
+        && request.resource.data.evidencePath.size() <= 500
+        && (request.resource.data.evidencePath == ""
+          || request.resource.data.evidencePath.matches(
+            "^complaint-evidence/" + request.auth.uid + "/" + complaintId + "/[^/]+$"
+          ))
+        && request.resource.data.evidenceType in ["", "image", "video"]
+        && request.resource.data.evidenceMime is string
+        && request.resource.data.status == "submitted"
+        && request.resource.data.reportedAt == request.time
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow get: if isAdmin() || isGmailOwner(resource.data);
+      allow list: if isAdmin();
+      allow update: if isAdmin() && validComplaintStatus(request.resource.data.status);
+      allow delete: if false;
+
+      match /updates/{updateId} {
+        allow read: if isAdmin()
+          || (exists(/databases/$(database)/documents/complaints/$(complaintId))
+          && isGmailOwner(get(/databases/$(database)/documents/complaints/$(complaintId)).data));
+        allow create: if isAdmin()
+          && request.resource.data.keys().hasOnly([
+              "status", "message", "public", "photoPath", "photoMime", "createdAt", "createdBy"
+          ])
+          && validComplaintStatus(request.resource.data.status)
+          && request.resource.data.message is string
+          && request.resource.data.message.size() <= 2000
+          && request.resource.data.public is bool
+          && request.resource.data.photoPath is string
+          && request.resource.data.photoPath.size() <= 500
+          && request.resource.data.photoMime is string
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.createdBy == request.auth.uid;
+        allow update, delete: if false;
+      }
+    }
+
+    match /communityRequests/{requestId} {
+      allow create: if verifiedGmail()
+        && isGmailOwner(request.resource.data)
+        && hasFreshSubmissionLimit()
+        && request.resource.data.keys().hasOnly([
+          "reporterName", "anonymous", "ownerEmail", "kind", "title",
+          "description", "location", "status", "createdAt", "updatedAt"
+        ])
+        && request.resource.data.reporterName is string
+        && request.resource.data.reporterName.size() <= 80
+        && request.resource.data.anonymous is bool
+        && ((request.resource.data.anonymous == true && request.resource.data.reporterName.size() == 0)
+          || (request.resource.data.anonymous == false && request.resource.data.reporterName.size() > 0))
+        && request.resource.data.ownerEmail is string
+        && request.resource.data.ownerEmail.size() <= 254
+        && request.resource.data.kind in [
+          "villager_help", "urgent_infrastructure", "development_suggestion",
+          "volunteer", "blood_donation", "community_assistance"
+        ]
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 120
+        && request.resource.data.description is string
+        && request.resource.data.description.size() > 0
+        && request.resource.data.description.size() <= 3000
+        && request.resource.data.location is string
+        && request.resource.data.location.size() <= 200
+        && request.resource.data.status == "submitted"
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow get: if isAdmin() || isGmailOwner(resource.data);
+      allow list: if isAdmin();
+      allow update: if isAdmin()
+        && request.resource.data.status in ["submitted", "contacted", "in_progress", "completed", "closed"];
+      allow delete: if false;
+    }
+
+    match /userSubmissionLimits/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list, delete: if false;
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(["lastSubmittedAt"])
+        && request.resource.data.lastSubmittedAt == request.time;
+      allow update: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(["lastSubmittedAt"])
+        && request.resource.data.lastSubmittedAt == request.time
+        && resource.data.lastSubmittedAt <= request.time - duration.value(60, "s");
+    }
+
+    match /publicComplaintUpdates/{updateId} {
+      allow read: if true;
+      allow create: if isAdmin()
+        && validPublicComplaintUpdate(request.resource.data)
+        && request.resource.data.createdAt == request.time;
+      allow update: if isAdmin()
+        && validPublicComplaintUpdate(request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isAdmin();
+    }
+
+    match /publicComplaintStats/{documentId} {
+      allow read: if documentId == "overview";
+      allow write: if false;
+    }
+
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+  }
+}
